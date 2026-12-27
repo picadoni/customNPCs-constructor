@@ -1,4 +1,5 @@
 언어 선택 / Language Selection: 🇷🇺 [Русский](README.ru.md) | 🇬🇧 [English](README.md) | 🇨🇳 [中文](README.zh.md) | 🇯🇵 [日本語](README.ja.md) | 🇰🇷 [한국어](README.ko.md)
+> ⏳ **안내:** 현재 웹 도구 본체의 한국어(한국어 UI) 로컬라이제이션 작업이 진행 중이며, 추후 업데이트를 통해 정식 추가될 예정입니다.
 
 ---
 
