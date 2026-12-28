@@ -7,6 +7,11 @@ A visual builder for dialogues, quests, and scripts for the Custom NPCs mod in M
 
 ## Version History (Clickable 🌐)
 
+### Language Patch (Dec 28, 2026) 🇰🇷
+* **Localization:** Added full Korean language support (🇰🇷 한국어) across the entire UI, plot/quest generators, and built-in simulators.
+* **Bug Fixes:** Polished and fixed existing language packs, resolving minor text and UI display issues.
+
+
 ### [Version Final(Current)](https://picadoni.github.io/customNPCs-constructor/)
 **Dialogue Constructor "Photon 🏁" / Quest Constructor "Nuclear 🏁" / Script Module "Quantum Radiation 🏁"**
 *(This is the final version, featuring updates across all modules).*
