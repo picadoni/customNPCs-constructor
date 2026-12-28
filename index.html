@@ -659,6 +659,9 @@ onmouseout="
         
         <!-- Ссылки на соц.сети (Замените '#' на ваши реальные ссылки!) -->
         <div style="display: flex; flex-direction: column; gap: 8px;">
+            <a href="https://vk.com/id284985788" target="_blank" style="display: flex; align-items: center; gap: 8px; color: #ffcc00; text-decoration: none; font-size: 13px; font-weight: bold; background: rgba(255,255,255,0.03); padding: 8px; border-radius: 4px; border: 1px solid rgba(128,128,128,0.2);">
+                🌐 <span data-i18n="lnk_vk">ВКонтакте (VK)</span>
+            </a>
             <a href="https://bsky.app/profile/picadoni.bsky.social" target="_blank" style="display: flex; align-items: center; gap: 8px; color: #ffcc00; text-decoration: none; font-size: 13px; font-weight: bold; background: rgba(255,255,255,0.03); padding: 8px; border-radius: 4px; border: 1px solid rgba(128,128,128,0.2);">
                 🦋 <span data-i18n="lnk_bs">BlueSky</span>
             </a>
@@ -693,6 +696,7 @@ onmouseout="
     <span onclick="changeLanguage(&#39;en&#39;)" title="English" style="font-size: 18px; cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform=&#39;scale(1.2)&#39;" onmouseout="this.style.transform=&#39;scale(1)&#39;">🇬🇧</span>
     <span onclick="changeLanguage(&#39;ja&#39;)" title="日本語" style="font-size: 18px; cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform=&#39;scale(1.2)&#39;" onmouseout="this.style.transform=&#39;scale(1)&#39;">🇯🇵</span>
     <span onclick="changeLanguage(&#39;zh&#39;)" title="简体中文" style="font-size: 18px; cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform=&#39;scale(1.2)&#39;" onmouseout="this.style.transform=&#39;scale(1)&#39;">🇨🇳</span>
+    <span onclick="changeLanguage('ko')" title="한국어" style="font-size: 18px; cursor: pointer; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">🇰🇷</span>
 </div>
 
     <!-- ИГРОВЫЕ ВКЛАДКИ В СТИЛЕ MINECRAFT -->
@@ -803,7 +807,7 @@ onmouseout="
     </div>
 
        <!-- Текстовое поле блокнота -->
-    <textarea id="authorNotes" placeholder="Пишите пометки здесь..." style="flex: 1 1 0%; resize: none; font-family: &quot;Courier New&quot;, monospace; font-size: 12px; padding: 8px; box-sizing: border-box; width: 100%; color: rgb(255, 255, 255); background-image: inherit; background-position: inherit; background-size: inherit; background-repeat: inherit; background-attachment: inherit; background-origin: inherit; background-clip: inherit; background-color: rgb(51, 51, 51); opacity: 1; border-color: rgb(255, 85, 0);"></textarea>
+    <textarea id="authorNotes" data-i18n-ph="ph_notes_area" placeholder="Пишите пометки здесь..." style="flex: 1 1 0%; resize: none; font-family: &quot;Courier New&quot;, monospace; font-size: 12px; padding: 8px; box-sizing: border-box; width: 100%; color: rgb(255, 255, 255); background-image: inherit; background-position: inherit; background-size: inherit; background-repeat: inherit; background-attachment: inherit; background-origin: inherit; background-clip: inherit; background-color: rgb(51, 51, 51); opacity: 1; border-color: rgb(255, 85, 0);"></textarea>
     
     <!-- ИСПРАВЛЕНО: Два независимых блока. Название слева защищено, статус справа обновляется! -->
     <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; box-sizing: border-box; padding: 0 4px; margin-top: 4px; font-size: 10px; opacity: 0.6; user-select: none;">
@@ -823,7 +827,7 @@ onmouseout="
     <!-- Интерактивный живой поиск по шпаргалке -->
     <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 12px;">
         <span style="font-size: 13px; user-select: none;">🔍</span>
-        <input type="text" id="cheatSearchInput" oninput="filterCheatSheet()" placeholder="Фильтр по названию или команде..." style="padding: 4px 6px; font-size: 11px; flex: 1 1 0%; width: 100%; opacity: 1; color: rgb(255, 255, 255); background-color: rgb(51, 51, 51); border-color: rgb(255, 85, 0);">
+        <input type="text" id="cheatSearchInput" oninput="filterCheatSheet()" data-i18n-ph="ph_cheat_search" placeholder="Фильтр по названию или команде..." style="padding: 4px 6px; font-size: 11px; flex: 1 1 0%; width: 100%; opacity: 1; color: rgb(255, 255, 255); background-color: rgb(51, 51, 51); border-color: rgb(255, 85, 0);">
     </div>
 
     <!-- Прокручиваемый список команд -->
@@ -4435,9 +4439,6 @@ function generateNpcScriptCode() {
     area.focus();
 }
 
-
-
-// Пополняемый блок-библиотека готовых шаблонов (Памятка функций)
 // Пополняемый блок-библиотека готовых шаблонов (Памятка функций)
 function insertScriptTemplate(type) {
     const textarea = document.getElementById('scriptCodeArea');
@@ -4652,8 +4653,31 @@ const dialogueGenresData = {
             opt5: ["隐藏选项：我知道如何绕过那条被封锁的道路。", "请问在哪能找到 Techguns 的军需官？", "请在地图上帮我指明前往最近村庄的路。"],
             opt6: ["祝你们好运，一定要撑到黎明！（离开）", "是时候终结这一切了！准备迎战！", "愿红石之力与我们同在。传动结束。"]
         }
+    },
+    // 🇰🇷 КОРЕЙСКАЯ ЛОКАЛИЗАЦИЯ БАЗЫ ДИАЛОГОВ
+    ko: {
+        titles: [
+            "경비병과의 조우", "마을 촌장", "부상당한 사냥꾼",
+            "수수께끼의 방랑자", "미치광이 연금술사", "광부의 유령"
+        ],
+        npcTexts: [
+            "멈춰라, 여행자여! 앞길은 Lycanites의 괴물들에게 가로막혀 있다. 다이아몬드 검이 없다면 돌아가는 편이 좋을 거다.",
+            "반갑네, {player}! 우리 마을이 공포에 떨고 있다네... Logistics Pipes(물류 파이프)가 NetherEx의 심연에서 진홍빛 눈물을 직접 퍼 올리기 시작했어!",
+            "조용히... 횃불이 다 꺼져가고 어둠 속에서 나직한 웃음소리가 들려온다. 자원은 바닥났고 곡괭이마저 부러졌어. 도움이 필요해.",
+            "아, 신선한 피로군! Techguns 병참장교가 지원자를 찾고 있다. 괴물들이 야영지를 포위했고 발톱 공격에 성벽이 삐걱거리고 있어. 공기 중에 유황 냄새가 진동하는군...",
+            "나침반이 고장 나서 바늘이 사방으로 미친 듯이 돌아가고 있어! 이 끝없는 산맥 속에서 완전히 길을 잃고 말았어..."
+        ],
+        replies: {
+            opt0: ["기꺼이 도와주겠소, 자세히 말해 주시오!", "다이아몬드 검이라면 가지고 있소. 내가 처리하겠소.", "이 일을 해결해 주면 금화를 몇 닢이나 주겠소?"],
+            opt1: ["그냥 둘러보는 중이오, 아무것도 필요 없소.", "당신들의 대장은 누구요? 책임자와 이야기하고 싶소.", "물건을 좀 보여 주시오, 살 만한 게 있을지 모르니."],
+            opt2: ["그럴 시간 없소, 이만 가보겠소! (닫기)", "이 선택을 후회하게 될 거요! (NPC 공격)", "전투 준비를 마친 뒤에 다시 돌아오겠소."],
+            opt3: ["그 이상 현상과 진홍빛 눈물에 대해 더 자세히 알려 주시오.", "[설득] 나는 강한 전사요, 나를 믿어도 좋소!", "이곳에서 가장 위험한 모드나 괴물은 무엇이오?"],
+            opt4: ["지원 물자로 이 희귀 자원을 받으시오. (건네주기)", "지금 당장 그 물류 파이프를 수리해 줄 수 있소.", "[식량 나누기] 자, 길을 떠나기 전에 이것으로 허기를 달래시오."],
+            opt5: ["비밀 선택지: 봉쇄된 길을 우회하는 방법을 알고 있소.", "Techguns 병참장교는 어디에서 찾을 수 있소?", "지도에서 가장 가까운 마을로 가는 길을 알려 주시오."],
+            opt6: ["동이 틀 때까지 무사히 버텨내길 바라오! (떠나기)", "이제 이 모든 걸 끝낼 시간이오! 전투 개시!", "레드스톤의 힘이 우리와 함께하길. 통신 종료."]
+        }
     }
-}; // <-- ТОЧКА С ЗАПЯТОЙ ОКОНЧАТЕЛЬНО ЗАКРЫВАЕТ МАССИВ ДИАЛОГОВ
+}; 
 
 
 
@@ -4798,7 +4822,8 @@ const titleTranslations = {
     ru: { save: "Сохранить файл", chain: "Добавить дополнительное задание", sim: "📊 Тестировать цепочку заданий", help: "❓ Справка по скриптам", particle: "📺 Открыть монитор просмотра частиц", resetBg: "❌ Сбросить фон на дефолтный", setBg: "🖼️ Установить свой фон" },
     en: { save: "Save file", chain: "Add extra quest", sim: "📊 Test quest chain", help: "❓ Scripting Guide", particle: "📺 Open particle previewer", resetBg: "❌ Reset background to default", setBg: "🖼️ Set custom background"   },
     ja: { save: "ファイルを保存", chain: "サブクエストを追加", sim: "📊 クエストチェーンをテスト", help: "❓ スクリプトガイド", particle: "📺 パーティクルビューアを開く", resetBg: "❌ 背景をデフォルトに戻す", setBg: "🖼️ カスタム背景を設定" },
-    zh: { save: "保存文件", chain: "添加额外任务", sim: "📊 测试任务链", help: "❓ 脚本指南", particle: "📺 打开粒子预览器", resetBg: "❌ 将背景重置为默认值", setBg: "🖼️ 设置自定义背景" }
+    zh: { save: "保存文件", chain: "添加额外任务", sim: "📊 测试任务链", help: "❓ 脚本指南", particle: "📺 打开粒子预览器", resetBg: "❌ 将背景重置为默认值", setBg: "🖼️ 设置自定义背景" },
+	ko: { save: "파일 저장", chain: "추가 퀘스트 생성", sim: "📊 퀘스트 체인 테스트", help: "❓ 스크립트 가이드", particle: "📺 파티클 모니터 열기", resetBg: "❌ 기본 배경으로 초기화", setBg: "🖼️ 사용자 지정 배경 설정" }
 };
 
 const t = titleTranslations[currentLang] || titleTranslations['ru'];
@@ -4914,6 +4939,7 @@ const langData = {
 		lbl_q_npc: "Кто принимает квест (CompleterNpc)",
 		win_mon_title: "🖥️ МОНИТОР СЮЖЕТА: Сквозной симулятор",
 		lbl_mon_btn: "Кнопка",
+		ph_cheat_search: "Фильтр по названию или команде...",
 		lbl_mon_slot: "Слот",
 		lbl_mon_link_id: "➔ Переход на диалог ID: {id}",
 		lbl_mon_ready: "● Модуль готов к тестам",
@@ -5140,7 +5166,7 @@ const langData = {
 		ttl_author_btn: "🧍 Об авторе и контакты для багов", 
 		mdl_auth_title: "🧍 Разработчик проекта", 
 		mdl_auth_desc: "Если вы нашли баг, синтаксическую ошибку или у вас есть идеи по улучшению генераторов — свяжитесь с автором напрямую:", 
-		lnk_bs: "BlueSky", lnk_gt: "GitHub", lnk_yt: "YouTube", lnk_am: "Ameba (JP)", lnk_mc: "MCMod (CH)",
+		lnk_vk: "ВКонтакте (VK)", lnk_bs: "BlueSky", lnk_gt: "GitHub", lnk_yt: "YouTube", lnk_am: "Ameba (JP)", lnk_mc: "MCMod (CH)",
 		"memo_ftb_header": "📎 ПАМЯТКА: СВЯЗЬ С FTB QUESTS (Условные связи)",
 		"memo_ftb_close": "Х ЗАКРЫТЬ",
 		gd_win_title: "CustomNPCs: Инструкция по установке",
@@ -5542,6 +5568,7 @@ const langData = {
 		lbl_opt_fac_pts: "Points:", 
 		lbl_opt_fac_dec: "Decrease Points",
 		note_tab_plot: "Plot", 
+		ph_cheat_search: "Filter by name or command...", 
 		note_tab_quests: "Quests", 
 		note_tab_memos: "Memos", 
 		notes_title: "📝 Writer Notes",
@@ -5582,7 +5609,7 @@ const langData = {
 		ttl_author_btn: "🧍 About Author & Bug Reports", 
 		mdl_auth_title: "🧍 Project Developer", 
 		mdl_auth_desc: "If you found a bug, a syntax error, or have suggestions to improve the generators — contact the author directly:", 
-		lnk_bs: "BlueSky", lnk_gt: "GitHub", lnk_yt: "YouTube",
+		lnk_vk: "ВКонтакте (VK)", lnk_bs: "BlueSky", lnk_gt: "GitHub", lnk_yt: "YouTube",
 		"memo_ftb_header": "📎 MEMO: LINKING WITH FTB QUESTS (Conditional Links)",
 		"memo_ftb_close": "X CLOSE",
 		"memo_ftb_main_1": "If you want to link the CustomNPCs storyline and FTBQuests questlines without using complex scripts, use the",
@@ -5779,6 +5806,7 @@ const langData = {
 		lbl_dialog_id: "対話ID (DialogId)", 
 		lbl_dialog_title: "対話タイトル (DialogTitle)", 
 		untitled_text: "名前なし",
+		ph_cheat_search: "名前またはコマンドで絞り込み...",
 	    win_val_s_title: "🛠️ スクリプトチェック：ECMAScript構文検証器",
 		btn_val_s_close: "✕ 閉じる",
 		lbl_val_s_desc: "このツールはコードの整合性、括弧の閉じ、およびトークンをチェックします。",
@@ -6034,7 +6062,7 @@ const langData = {
 		mdl_auth_title: "🧍 プロジェクト開発者", 
 		btn_sim_d_all: "📜 すべての会話",
 		mdl_auth_desc: "バグや構文エラーを見つけた場合、またはジェネレーターの改善案がある場合は、著者に直接ご連絡ください:", 
-		lnk_tg: "Telegram", lnk_ds: "guithub", lnk_yt: "YouTube",
+		lnk_vk: "VKontakte (VK)", lnk_tg: "Telegram", lnk_ds: "guithub", lnk_yt: "YouTube",
 		"memo_ftb_header": "📎 メモ：FTB QUESTS との連携（条件付きリンク）",
 		"memo_ftb_close": "X 閉じる",
 		"memo_ftb_main_1": "複雑なスクリプトを使用せずに CustomNPCs のストーリーと FTBQuests のクエストラインを連携させたい場合は、",
@@ -6202,6 +6230,7 @@ const langData = {
 		lbl_mon_link_id: "➔ 跳转至对话 ID: {id}",
 		btn_mon_close: "❌ 关闭",
 	    side_panel_title: "剧情开发控制台",
+		ph_cheat_search: "按名称或命令筛选...",
 		side_btn_mon_global: "剧情全局监视器",
 		side_ttl_mon_global: "📋 启动贯穿全剧本的全局整合关系模拟测试",
 		side_btn_sim_d: "独立对话模拟",
@@ -6493,7 +6522,7 @@ const langData = {
 		ttl_author_btn: "🧍 关于作者与 Bug 反馈", 
 		mdl_auth_title: "🧍 项目开发者", 
 		mdl_auth_desc: "如果您发现了 Bug、语法错误，或对生成器有改进建议 — 请直接联系作者:", 
-		lnk_bs: "BlueSky", lnk_gt: "GitHub", lnk_yt: "YouTube",
+		lnk_vk: "ВКонтакте (VK)", lnk_bs: "BlueSky", lnk_gt: "GitHub", lnk_yt: "YouTube",
 		"memo_ftb_header": "📎 备忘录：与 FTB QUESTS 关联（条件关联）",
 		"memo_ftb_close": "X 关闭",
 		"memo_ftb_main_1": "如果您想在不使用复杂脚本的情况下，将 CustomNPCs 的剧情与 FTBQuests 的任务线关联起来，请使用",
@@ -6633,7 +6662,437 @@ const langData = {
 		lbl_q_next_id: "下一个 ID: {id}",
 		btn_mon_done: "准备好",
 		win_sim_d_title: "📺 对话模拟器"
-    }
+    },
+	    ko: {
+        tab_dialogs: "📜 대화 생성기",
+        tab_quests: "⚔️ 퀘스트 생성",
+        tab_scripts: "💻 스크립트 편집기",
+        main_dialog_header: "메인 대화 №0",
+        lbl_dialog_id: "대화 ID (DialogId)",
+        lbl_dialog_title: "대화 제목 (DialogTitle)",
+        lbl_dialog_text: "NPC 대사 (DialogText)",
+        quest_header: "퀘스트",
+        lbl_q_title: "퀘스트 제목 (Title)",
+        lbl_q_npc: "완료 담당 NPC (CompleterNpc)",
+        win_mon_title: "🖥️ 스토리 모니터: 통합 시뮬레이터",
+        lbl_mon_btn: "버튼",
+        lbl_mon_slot: "슬롯",
+		ph_cheat_search: "이름 또는 명령어로 필터링...",
+        lbl_mon_link_id: "➔ 대화 ID: {id} (으)로 이동",
+        lbl_mon_ready: "● 모듈 테스트 준비 완료",
+        lbl_q_text: "플레이어 일지용 퀘스트 설명 (Text)",
+        lbl_q_repeat: "퀘스트 반복 여부 (QuestRepeat)",
+        lbl_q_type: "퀘스트 유형 (Type)",
+        lbl_q_exp: "보상: 플레이어 경험치 (RewardExp)",
+        lbl_q_next: "연계된 다음 퀘스트 ID (없으면 -1)",
+        script_editor_title: "💻 JavaScript 편집기 (ECMAScript)",
+        script_generator_title: "⚡ 스크립트 자동 생성기:",
+        lbl_s_event: "1. 트리거 작동 시 (이벤트):",
+        lbl_s_action: "2. 실행할 동작 (액션):",
+        lbl_s_value: "3. 값 (메시지 텍스트 또는 X, Y, Z 좌표):",
+        lbl_s_area: "스크립트 코드 (직접 작성하거나 생성기를 사용하세요):",
+        notes_title: "📝 시나리오 메모",
+        cheat_title: "📖 1.12.2 명령어 사전",
+        btn_gen_code: "아래 창에 코드 생성 ⚡",
+        btn_gen_rand: "🎲 랜덤 스크립트 이벤트 생성",
+        lib_title: "📌 준비된 Java 함수 라이브러리 (클릭하여 삽입):",
+        extra_dialog_header: "추가 대화",
+        opt_ev_interact: "플레이어가 NPC 클릭 시 (interact)",
+        opt_ev_init: "NPC 월드 스폰 시 (init)",
+        opt_ev_damaged: "NPC 피격 시 (damaged)",
+        opt_ev_died: "NPC 사망 / 보스 처치 시 (died)",
+        opt_ev_update: "매초 / 상시 실행 (update)",
+        opt_ev_target: "NPC가 적 또는 플레이어 발견 시 (target)",
+        opt_act_say: "NPC가 채팅창에 메시지 출력",
+        opt_act_tp: "플레이어를 XYZ 좌표로 텔레포트",
+        opt_act_particle: "폭발 / 파티클 이펙트 생성",
+        opt_act_kill: "플레이어 즉시 처치 (함정)",
+        opt_act_rage: "분노 모드 활성화 (속도 증가 + 화염)",
+        opt_act_blind: "플레이어 화면 실명 효과 (보스 이펙트)",
+        opt_act_loot: "특급 보상 지급 (다이아몬드 + 사운드)",
+        ph_s_value: "예시: 100 64 -250 또는 텍스트...",
+        ph_s_area: "// CustomNPCs용 JavaScript 코드...",
+        btn_lib_msg: "💬 채팅 말하기",
+        btn_lib_sound: "🔊 사운드 재생",
+        btn_lib_particle: "✨ 파티클 폭발",
+        btn_lib_potion: "🧪 포션 효과 부여",
+        btn_lib_random: "🎲 랜덤 이벤트 세트",
+        btn_lib_scale: "🦖 NPC 크기 변경",
+        btn_lib_gift: "🎁 블로거의 선물",
+        btn_lib_meteor: "💥 메테오 샤워",
+        tmpl_met_head: "메테오 샤워 이펙트",
+        tmpl_met_desc: "NPC 주변에 파티클과 폭발 시각 효과 실행",
+        lbl_story_quests: "⚡ 스토리 퀘스트:",
+        btn_ai_quest: "🔮 AI 퀘스트 생성기",
+        ph_q_npc: "인게임 NPC 이름...",
+        hint_q_cmd: "모드 팁: 이 이벤트를 발동시킨 플레이어에게 적용하려면 @dp를 사용하세요.",
+        ch_t_time_day: "☀️ 시간대: 낮 (Time set)",
+        ch_d_time_day: "게임 내 시간을 아침(1000틱)으로 변경합니다.",
+        ch_t_time_night: "🌙 시간대: 밤 (Time set)",
+        ch_d_time_night: "게임 내 시간을 밤(13000틱)으로 변경합니다.",
+        ch_t_weat_clear: "🌦️ 날씨: 맑음 (Weather)",
+        ch_d_weat_clear: "서버의 비와 뇌우를 멈추고 맑은 날씨로 변경합니다.",
+        ch_t_weat_rain: "🌧️ 날씨: 비 (Weather)",
+        ch_d_weat_rain: "월드 전체에 지속적인 폭우를 내리게 합니다.",
+        lbl_sim_q_select: "테스트를 시작할 퀘스트를 선택하세요:",
+        ch_t_gm_adv: "🏹 게임 모드: 모험 (Gamemode)",
+        ch_d_gm_adv: "플레이어를 모험 모드로 전환합니다 (블록 파괴 불가).",
+        ch_t_gm_surv: "⚔️ 게임 모드: 서바이벌 (Gamemode)",
+        ch_d_gm_surv: "플레이어를 기본 서바이벌 모드로 되돌립니다.",
+        ch_t_sound_win: "🔊 승리 사운드 (Playsound)",
+        ch_d_sound_win: "도전 과제 달성 효과음을 재생합니다.",
+        ch_t_sound_cave: "👾 동굴 공포 앰비언트",
+        ch_d_sound_cave: "긴장감을 조성하는 으스스한 동굴 환경음을 재생합니다.",
+        ch_t_tellraw: "💬 채팅 메시지 (Tellraw)",
+        ch_d_tellraw: "모든 플레이어에게 황금빛 RPG 알림을 출력합니다.",
+        ch_t_title: "🎬 전체 화면 타이틀 (Title)",
+        ch_d_title: "플레이어 화면 중앙에 거대한 붉은색 제목을 표시합니다.",
+        ch_t_tp: "📍 텔레포트 (Teleport)",
+        ch_d_tp: "지정된 RPG X Y Z 좌표로 플레이어를 순간이동시킵니다.",
+        ch_t_spawnpoint: "🛖 스폰 지점 설정",
+        ch_d_spawnpoint: "현재 위치에 플레이어의 부활 지점을 고정합니다 (퀘스트 체크포인트).",
+        ch_t_lightning: "⚡ 번개 소환 (Summon)",
+        ch_d_lightning: "특수 연출을 위해 플레이어 좌표에 번개를 내리칩니다.",
+        ch_t_npc_attack: "⚔️ NPC 적대 전환 (모드 스크립트)",
+        ch_d_npc_attack: "NPC를 즉시 적대 상태로 만들어 플레이어를 공격하게 합니다.",
+        ch_d_give_alt: "플레이어에게 자원을 지급합니다. 모드 팁: @dp를 사용하세요.",
+        ch_t_sound_win_alt: "🔊 승리 효과음",
+        ch_d_sound_win_alt: "퀘스트 완료 시 웅장한 승리 사운드를 재생합니다.",
+        ch_d_xp_alt: "플레이어에게 경험치(points)를 추가합니다.",
+        ph_notes_search: "단어 검색...",
+        ttl_theme_pip: "스타일: 핍보이 (Pip-Boy)",
+        ttl_theme_melon: "스타일 1994: MelonKing",
+        ttl_theme_yahoo: "스타일 2000: Yahoo! Japan",
+        ttl_theme_win: "스타일 1997: Windows 95",
+        ttl_theme_ryan: "스타일 2007: 라이언에어 (Ryanair)",
+        ttl_open_notes: "📝 시나리오 메모 열기 (Notepad++)",
+        ttl_open_cheat: "📖 명령어 치트시트 열기 (Minecraft 1.12.2)",
+        ttl_main_gear: "이 대화의 기능 및 설정",
+        lbl_dialog_quest: "연결된 퀘스트 ID (없으면 -1)",
+        lbl_dialog_command: "열기 시 실행할 콘솔 명령어",
+        chk_hide_npc: "NPC 숨기기",
+        chk_show_wheel: "휠 메뉴로 표시",
+        chk_disable_esc: "ESC 키 비활성화",
+        avail_header: "접근 조건 설정 (Availability Settings)",
+        lbl_avail_dial: "대화 완료 확인 (ID):",
+        lbl_avail_q: "퀘스트 완료 확인 (ID):",
+        lbl_avail_sb: "스코어보드 목표 (Objective):",
+        lbl_avail_f1: "세력 1 (ID):",
+        lbl_avail_r1: "평판 1:",
+        lbl_opacity: "투명도:",
+        ph_avail_sb: "목표 이름 입력...",
+        options_main_title: "플레이어 응답 선택지 (버튼)",
+        lbl_avail_f2: "세력 2 (ID):",
+        lbl_avail_r2: "평판 2:",
+        lbl_avail_time: "시간대 (DayTime):",
+        lbl_avail_lvl: "최소 경험치 레벨:",
+        opt_rep_0: "우호적 (0)",
+        opt_rep_1: "중립적 (1)",
+        opt_rep_2: "적대적 (2)",
+        opt_time_0: "종일 (0)",
+        opt_time_1: "낮 (1)",
+        opt_time_2: "밤 (2)",
+        tmpl_branches_title: "⚡ 분기 템플릿:",
+        btn_tmpl_guard: "⚔️ 경비병",
+        btn_tmpl_villager: "🌾 주민",
+        btn_tmpl_trader: "💰 상인",
+        win_val_s_title: "🛠️ 스크립트 검사: ECMAScript 구문 검증기",
+        btn_val_s_close: "✕ 닫기",
+        lbl_val_s_desc: "코드 무결성, 괄호 닫힘 및 토큰 구조를 검사합니다.",
+        btn_val_s_run: "🔄 코드 검증 실행",
+        lbl_val_s_report: "📋 컴파일러 구조 유효성 보고서:",
+        val_s_press_run: "[시스템]: 텍스트 영역을 스캔하려면 «코드 검증 실행»을 누르세요...",
+        extra_quest_header: "추가 퀘스트",
+        lbl_q_comp_text: "퀘스트 완료 시 NPC 대사 (CompleteText)",
+        lbl_q_cmd: "퀘스트 완료 시 콘솔 명령어 (QuestCommand)",
+        lbl_q_completion: "완료 방식",
+        lbl_q_chk_rand: "랜덤 보상",
+        btn_ai_plot: "🔮 AI 스토리 생성기",
+        lbl_q_chk_nbt: "아이템 NBT 무시",
+        val_s_ready: "[시스템]: 구문 검증기 준비 완료. 스캔 시작 대기 중...",
+        lbl_q_chk_leave: "퀘스트 아이템 유지 (회수 안 함)",
+        opt_repeat_0: "없음 (0)",
+        opt_repeat_1: "예 / 상시 (1)",
+        opt_repeat_2: "매일 (2)",
+        opt_repeat_3: "매주 (3)",
+        opt_repeat_4: "게임 내 하루 (4)",
+        opt_repeat_5: "게임 내 일주일 (5)",
+        opt_q_type_0: "아이템 수집 (0)",
+        opt_q_type_1: "처치 구역 (1)",
+        opt_q_type_2: "대화 진행 (2)",
+        opt_q_type_3: "수동 완료 / Manual (3)",
+        err_dialog_not_found: "대화를 찾을 수 없습니다!",
+        err_dialog_check_link: "'다음 대화 ID' 필드를 확인하세요.",
+        lbl_d_deadend: "막다른 분기: 응답 버튼이 없습니다.",
+        tag_d_close: "창 닫기",
+        tag_d_role: "역할 열기",
+        win_ftb_memo_title: "📎 메모: FTB Quests 연동 가이드",
+        msg_d_role_trig: "스크립트가 NPC 역할/거래 창을 성공적으로 호출했습니다!",
+        opt_q_type_4: "위치 도달 (4)",
+        opt_q_comp_0: "위 필드의 NPC에게 보고 (0)",
+        opt_q_comp_1: "퀘스트 일지에서 즉시 완료 (1)",
+        ph_q_text: "플레이어가 수행해야 할 목표...",
+        ph_q_comp_text: "훌륭한 솜씨군, 전사여...",
+        ph_q_cmd: "완료 시 실행할 콘솔 명령어 (예: give @dp diamond 5)...",
+        ch_t_give: "💎 아이템 지급 (Give)",
+        ch_d_give: "플레이어에게 자원을 지급합니다. 구문: give [플레이어] [id] [수량]",
+        ch_t_xp: "✨ 경험치 지급 (XP)",
+        ch_d_xp: "경험치 포인트(points) 또는 레벨(L)을 추가합니다.",
+        ch_t_effect: "⚡ 포션 효과 (Effect)",
+        ch_d_effect: "버프/디버프를 부여합니다. 구문: effect [플레이어] [효과] [시간] [강도]",
+        ch_t_eff_clear: "❤️ 치유 / 모든 효과 제거",
+        ch_d_eff_clear: "모든 긍정적 및 부정적 포션 효과를 완전히 제거합니다.",
+        ch_t_saturation: "🍗 포만감 회복",
+        ch_d_saturation: "플레이어의 허기 게이지를 즉시 가득 채웁니다.",
+        ch_t_speed_alt: "⚡ 신속 효과",
+        ch_d_speed_alt: "60초 동안 신속 II 효과를 부여합니다.",
+        ch_t_tellraw_alt: "💬 채팅 알림",
+        ch_d_tellraw_alt: "깔끔한 컬러 RPG 알림 메시지를 출력합니다.",
+        ch_t_weat_clear_alt: "🌦️ 날씨 변경",
+        ch_d_weat_clear_alt: "서버의 날씨를 맑음으로 전환합니다.",
+        lbl_db_ver: "데이터베이스",
+        lbl_opt_btn: "버튼",
+        win_sim_q_title: "📊 퀘스트 체인 시뮬레이터",
+        lbl_opt_slot: "슬롯",
+        btn_remove_branch: "❌ 분기 삭제",
+        lbl_opt_title: "응답 텍스트:",
+        ph_opt_title: "플레이어가 선택할 대사...",
+        lbl_opt_type: "동작 유형 (OptionType):",
+        opt_type_0: "대화 닫기 (0)",
+        opt_type_1: "다음 대화로 이동 (1)",
+        opt_type_2: "명령어 실행 / 커맨드 블록 (2)",
+        opt_type_3: "NPC 역할 / 상점 열기 (3)",
+        lbl_opt_next: "다음 대화 ID:",
+        lbl_opt_color: "버튼 텍스트 색상 (Decimal):",
+        lbl_opt_cmd: "버튼 명령어:",
+        ph_opt_cmd: "클릭 시 실행할 콘솔 명령어...",
+        lbl_opt_fac_id: "세력 변경 (ID):",
+        lbl_opt_fac_pts: "포인트:",
+        lbl_opt_fac_dec: "포인트 차감",
+        note_tab_plot: "줄거리",
+        note_tab_quests: "퀘스트",
+        note_tab_memos: "메모",
+        ph_notes_area: "여기에 메모를 작성하세요...",
+        title_dialogs: "CustomNPCs 대화 생성기 포톤 (Ver. 🏁)",
+        title_quests: "CustomNPCs 퀘스트 생성기 뉴클리어 (Ver. 🏁)",
+        title_scripts: "CustomNPCs 스크립트 모듈 퀀텀 레이디에이션 (Ver. 🏁)",
+        lbl_particles: "배경 효과:",
+        opt_part_none: "끄기 ❌",
+        opt_part_sakura: "벚꽃 🌸",
+        opt_part_snow: "눈송이 ❄️",
+        opt_part_leaves: "단풍잎 🍁",
+        ttl_quest_gear: "이 퀘스트의 기능 및 설정",
+        ttl_sys_gear: "인터페이스 및 테마 설정",
+        ttl_clear_all: "모든 분기 입력칸 비우기",
+        lbl_sim_d_select: "스토리 시뮬레이션을 시작할 대화를 선택하세요:",
+        btn_ai_sub_quest: "🔮 AI 추가 퀘스트 생성기",
+        ttl_del_last: "마지막 분기 삭제",
+        ttl_add_new: "새 대화 분기 추가",
+        ttl_add_chain: "📜 체인에 다음 대화 추가",
+        ttl_download_dial: "💾 이 대화 다운로드 (.json)",
+        ttl_avail_settings: "🔒 대화 접근 조건 설정",
+        ttl_download_quest: "💾 기본 퀘스트 다운로드 (.json)",
+        ttl_download_script: "💾 이 스크립트 다운로드 (.js)",
+		ttl_tmpl_guard: "경비병과의 대화 템플릿으로 채우기",
+		ttl_tmpl_villager: "마을 주민과의 대화 템플릿으로 채우기",
+		ttl_tmpl_trader: "상인과의 대화 템플릿으로 채우기",
+		ttl_ai_plot: "🎲 완성된 랜덤 RPG 스토리 생성",
+		ttl_quest_chain: "⚔️ 체인에 다음 퀘스트 추가",
+		ttl_ai_quest: "🎲 랜덤 스토리 퀘스트 생성 (호러 / 테크 / RPG)",
+		ttl_author_btn: "🧍 개발자 정보 및 버그 제보",
+		mdl_auth_title: "🧍 프로젝트 개발자",
+		mdl_auth_desc: "버그나 구문 오류를 발견하셨거나 생성기 개선 아이디어가 있다면 개발자에게 직접 연락해 주세요:",
+		lnk_vk: "ВКонтакте (VK)", lnk_bs: "BlueSky", lnk_gt: "GitHub", lnk_yt: "YouTube", lnk_am: "Ameba (JP)", lnk_mc: "MCMod (CH)",
+		memo_ftb_header: "📎 메모: FTB QUESTS 연동 (조건부 연결)",
+		memo_ftb_close: "X 닫기",
+		gd_win_title: "CustomNPCs: 설치 및 적용 안내",
+		gd_step_1: "생성기에서 대화 / 퀘스트 / 스크립트를 작성합니다.",
+		gd_step_2: "내장된 검증기로 오류를 확인합니다 (확실하다면 건너뛰어도 됩니다).",
+		gd_step_3: "완성된 파일을 .ZIP 아카이브로 일괄 다운로드하거나 개별 저장합니다.",
+		gd_step_4: "압축을 해제한 뒤 월드 폴더 내 아래 경로에 파일을 넣습니다:",
+		gd_warn_title: "중요한 모드 폴더 구조 규칙:",
+		gd_warn_1: "카테고리 폴더 내 대화 파일 이름은 반드시 1 이상의 숫자 ID로 지정해야 합니다 (예: 1.json, 2.json).",
+		gd_warn_2: "반드시 \"dialogs\" 폴더 안에 새 분기용 하위 폴더를 생성하세요. 같은 하위 폴더 내에서 숫자 ID(파일명)와 대화/퀘스트의 텍스트 제목이 중복되면 게임에서 무시되니 주의하세요 (퀘스트 파일도 동일합니다)!",
+		gd_polish_title: "인게임 최종 마무리 작업:",
+		gd_polish_text: "게임에 접속해 보상과 퀘스트 아이템을 설정하고, 시작 대화를 NPC에게 직접 연결하는 것을 잊지 마세요. 마인크래프트 내부에서의 간단한 수동 설정은 필수입니다!",
+		memo_ftb_main_1: "복잡한 스크립트 없이 CustomNPCs 스토리와 FTBQuests 퀘스트 라인을 연결하려면",
+		memo_ftb_main_2: "아이템을 통한 물리적 연동 방식",
+		memo_ftb_main_3: "을 사용하세요. 모드 버그로 망가질 일이 없는 가장 확실한 방법입니다.",
+		memo_ftb_title_a: "💡 방법 A: NPC에서 퀘스트 북으로",
+		memo_ftb_desc_a1: "NPC의 대화나 퀘스트 보상으로 고유 아이템(예: 퀘스트 주화, 커스텀 토큰, 특수 두루마리)을 지급하도록 설정합니다.",
+		memo_ftb_desc_a2: "퀘스트 북에서 해당 아이템을 소지하는 조건의",
+		memo_ftb_desc_a3: "유형 과제를 생성하세요. 플레이어가 NPC에게 보상을 받으면 퀘스트 북 단계가 자동으로 완료됩니다.",
+		memo_ftb_title_b: "💡 방법 B: 퀘스트 북에서 NPC로",
+		memo_ftb_desc_b1: "에서 복잡한 테크 트리를 완료한 보상으로",
+		memo_ftb_desc_b2: "플레이어에게 특수 아이템(예: «통행증» 또는 «마스터 키»)을 지급합니다. 본 생성기에서 NPC의",
+		memo_ftb_desc_b3: "접근 조건 (Availability Options)",
+		memo_ftb_desc_b4: "을 설정하면 해당 아이템이 플레이어 인벤토리에 있을 때만 대화나 퀘스트가 열립니다.",
+		ttl_open_ns: "대화 시뮬레이션 실행",
+		ttl_open_FTB: "📎 FTBQuests 연동 방법",
+		guide_title: "📖 JS / ECMA 스크립트 가이드",
+		guide_sec1_title: "📌 1. 주요 이벤트:",
+		guide_sec1_interact: " — NPC 우클릭 시 실행.",
+		guide_sec1_init: " — NPC 스폰 또는 스크립트 새로고침 시 실행.",
+		guide_sec1_update: " — 0.5초(10틱)마다 주기적으로 호출.",
+		guide_sec1_died: " — NPC가 사망하는 순간 실행.",
+		guide_sec1_damaged: " — NPC가 피해를 입었을 때 실행.",
+		guide_sec2_title: "💡 2. 기본 API 명령어:",
+		guide_sec2_say_args: "안녕",
+		guide_sec2_say_desc: " — 주변 로컬 채팅에 말하기.",
+		guide_sec2_msg_args: "(\"텍스트\")",
+		guide_sec2_msg_desc: " — 플레이어에게 개인 메시지 전송.",
+		guide_sec2_cmd_args: "(\"...\")",
+		guide_sec2_cmd_desc: " — 콘솔 명령어 실행.",
+		guide_sec3_title: "⚠️ 3. 작성 시 주의사항:",
+		guide_sec3_js_1: "표준",
+		guide_sec3_js_2: "문법을 사용하세요.",
+		guide_sec3_color_1: "채팅 색상은 섹션 기호(§)로 지정합니다. 예:",
+		guide_sec3_color_code: "\"§c텍스트\"",
+		guide_sec3_color_2: "",
+		guide_sec3_loop_1: "",
+		guide_sec3_loop_2: "함수 내부에 무한 루프를 작성하지 마세요. 게임이 멈춥니다.",
+		guide_btn_close: "확인",
+		btn_lib_luck: "레프러콘의 행운",
+		particle_canvas_hint: "캔버스를 클릭하면 이펙트가 다시 재생됩니다",
+		particle_monitor_title: "📺 파티클 모니터 API 1.12.2",
+		particle_flame: "화염 불꽃 (flame)",
+		particle_hugeexplosion: "💥 보스 대폭발 (hugeexplosion)",
+		particle_note: "🎵 루트박스 음표 (note)",
+		particle_happyVillager: "✨ 에메랄드 행운 (happyVillager)",
+		particle_lava: "☄️ 용암 불티 / 메테오 (lava)",
+		particle_reddust: "🚨 경보 레드스톤 가루 (reddust)",
+		tmpl_msg_c: "NPC 이름으로 채팅창에 메시지 출력",
+		tmpl_msg_txt: "안녕하신가, 여행자여!",
+		tmpl_sound_c: "플레이어에게 효과음 재생",
+		tmpl_part_c: "파티클 폭발 이펙트 생성",
+		tmpl_pot_c: "플레이어에게 포션 효과 부여 (신속 II, 10초)",
+		tmpl_rand_c: "랜덤 행동 선택 (확률 이벤트)",
+		tmpl_rand_win: "운이 좋았군!",
+		tmpl_rand_lose: "운이 없었네...",
+		tmpl_scale_c: "NPC 크기 변경",
+		tmpl_scale_desc: "기본 크기 = 5, 거인 = 8+, 난쟁이 = 1~4",
+		tmpl_gift_c: "🚀 블로거의 선물: 랜덤 유용한 아이템 지급",
+		tmpl_gift_msg: "랜덤 선물을 받아라, 여행자여!",
+		tmpl_gift_sub: "정상 작동을 보장하는 네이티브 아이템 지급 및 파티클 연출",
+		tmpl_met_c: "메테오 샤워: NPC 주변에 화염 세례와 폭발 연출",
+		tmpl_lep_head: "스크립트: 레프러콘의 행운 (랜덤 이벤트)",
+		tmpl_lep_roll: "§2[레프러콘]:§a 행운의 룰렛을 돌립니다...",
+		tmpl_lep_r1: "§2[행운]:§7 오늘은 운이 없군. 흙이나 받아라!",
+		tmpl_lep_r2: "§2[행운]:§e 나쁘지 않네! 자원을 챙겨가게.",
+		tmpl_lep_r3: "§2[행운]:§b§l 잭팟! 황금 항아리 당첨!",
+		tmpl_lep_r4: "§2[행운]:§c§l 앗! 수호 몬스터가 소환되었다!",
+		rnd_phr_1: "오늘은 기분이 아주 좋군, 여행자여!",
+		rnd_phr_2: "날 내버려 두게, 할 일이 태산이라네...",
+		rnd_phr_3: "마을이 또 뒤숭숭하군, 산적들이 근처에 있는 모양이야.",
+		rnd_phr_4: "반갑네! 내 물건들을 좀 구경해 보겠나?",
+		rnd_phr_5: "멈춰라! 용건을 밝히거나 무기를 집어넣어라!",
+		rnd_phr_boss: "§4[메가 보스]: §c내 영역에 발을 들였군! 도망치거나 싸워라!",
+		rnd_phr_box: "§6[루트박스]: §f축하합니다! 비밀 행운 상자가 드롭되었습니다!",
+		rnd_phr_fury: "§2[분노]: §a유튜버 모드 가동, 마을 방어 시스템을 활성화한다!",
+		rnd_phr_parkour: "§d[파쿠르]: §e체크포인트 통과! 저장 지점이 성공적으로 설정되었습니다.",
+		rnd_c_head: "유튜버 스타일 스크립트 템플릿 (랜덤 생성)",
+		btn_q_deadend: "체인 막다른 길",
+		btn_q_restart: "처음부터",
+		lbl_q_checked: "체인 검증 완료",
+		rnd_c_say: "NPC가 랜덤 대사를 말합니다",
+		untitled_text: "제목 없음",
+		rnd_c_boss: "보스 이펙트: NPC 주변에 거대한 폭발 파티클 생성",
+		rnd_c_boss_cmd: "명령어로 플레이어에게 3초간 안전한 실명 효과 부여",
+		rnd_c_fury: "분노 이펙트: NPC에게 신속 IV 부여 및 바닥에 화염 파티클 생성",
+		rnd_c_fury_cmd: "NPC 이동 속도 증가",
+		rnd_c_park: "파쿠르 이펙트: 플레이어에게 승리의 팡파르 효과음 재생",
+		rnd_c_box: "루트박스 이펙트: 행운의 음표 파티클 생성 및 명령어로 다이아몬드 지급",
+		rnd_c_box_cmd: "@dp를 유효한 @p로 대체함",
+		rnd_c_norm: "일반 대사의 경우 화면에 표준 RPG 알림 출력",
+		rnd_sys: "시스템",
+		rnd_norm_msg: "주민과의 대화가 성공적으로 완료되었습니다.",
+		gen_c_died_head: "보스 피날레: 최후의 외침, 낙뢰 및 축하 파티클 폭죽!",
+		gen_boss_final: "보스 피날레",
+		gen_c_died_sound: "번개를 소환하고 승리 효과음 재생",
+		gen_c_died_part: "사망 위치에 다채로운 음표와 폭발 이펙트 대량 생성",
+		gen_c_say_norm: "로컬 채팅창에 일반 NPC 메시지 출력",
+		gen_c_dmg_head: "반격: 자신을 공격한 플레이어에게 전격 반사!",
+		gen_dmg_warn: "경고했을 텐데! 보호 방어막에 고압 전류가 흐르고 있다!",
+		gen_c_dmg_part: "공격자의 좌표에 정확히 번개 파티클 특수효과 생성",
+		gen_c_dmg_sound: "으스스한 전기 방전 효과음 재생",
+		gen_c_dmg_lift: "장난 또는 징벌로 플레이어를 공중으로 살짝 띄움",
+		gen_c_tp: "이벤트를 발동시킨 플레이어를 순간이동시킴",
+		gen_c_part: "NPC 주변에 대형 폭발 파티클 생성",
+		gen_c_kill: "함정: 플레이어에게 치명적인 즉사 피해 입힘",
+		gen_kill_txt: "내 함정에 걸려들었구나, 필멸자여!",
+		gen_c_rage: "분노 모드: NPC에게 신속 IV 부여 및 바닥에 화염 파티클 생성",
+		gen_rage_title: "분노 폭발!",
+		gen_rage_txt: "전투 프로토콜을 가동한다!",
+		gen_c_blind: "보스 이펙트: 플레이어 화면 실명 및 웅장한 폭발 연출",
+		gen_boss_tag: "보스",
+		gen_blind_txt: "어둠 속에서 숨을 곳은 없다!",
+		gen_c_loot: "비밀 루트박스: 아이템 보상 지급 및 화려한 음악 효과",
+		gen_loot_tag: "루트박스",
+		gen_loot_txt: "축하합니다! 블로거가 준비한 보상을 받으세요.",
+		mon_start: "[통합 연계 검증 시작: 퀘스트 ➔ 대화]",
+		mon_empty: "❌ 시뮬레이션 오류: 두 맵이 모두 비어 있습니다! 먼저 각 모듈의 일반 시뮬레이터를 실행해 주세요.",
+		mon_loaded: "메모리 로드 완료: 퀘스트 — {q}개, 대화 — {d}개.",
+		mon_scan_q: "--- 퀘스트 체인 스캔 중 ---",
+		mon_deadend: "   [!] 체인 단절: 링크가 퀘스트 ID {id}를 가리키고 있으나 해당 퀘스트가 존재하지 않습니다!",
+		mon_run_q: "► 퀘스트 실행 중: \"{title}\" (ID: {id})",
+		mon_link_found: "   🔗 연결된 시작 대화 발견 (ID: {id})",
+		mon_success_end: "🏁 퀘스트 체인이 ID {id}에서 정상적으로 완료되었습니다. 추가 이동 없음.",
+		mon_loop_error: "🚨 치명적 오류: 퀘스트 체인에서 무한 루프가 감지되었습니다!",
+		mon_orphans: "--- 독립 대화 분석 (퀘스트 미연결) ---",
+		log_q_start: "[퀘스트 체인 시뮬레이션 시작]",
+		log_q_exec: "► 실행 중: \"{title}\" (ID: {id})",
+		log_q_next_info: "완료 보고 시 플레이어가 퀘스트 ID: {id} (으)로 이동합니다",
+		log_q_end: "🏁 체인이 성공적으로 완료되었습니다. 다음 이동 없음 (-1).",
+		log_q_error_missing: "❌ 치명적 오류: 퀘스트 ID {id}가 폼에 존재하지 않습니다!",
+		log_q_loop: "🚨 치명적 오류: 체인에서 무한 루프가 감지되었습니다!",
+		btn_mon_close: "❌ 닫기",
+		btn_mon_run: "시뮬레이션",
+		side_panel_title: "IDE 패널",
+		side_btn_mon_global: "스토리 모니터",
+		side_ttl_mon_global: "📋 전체 스토리 통합 시뮬레이터 실행",
+		side_btn_sim_d: "대화 시뮬레이터",
+		side_ttl_sim_d: "📋 개별 대화 시뮬레이터 실행",
+		side_btn_new_d: "새 대화 추가",
+		side_ttl_new_d: "✒️ 새로운 추가 대화 블록 빠르게 생성",
+		side_btn_zip_d: "전체 대화 (.zip)",
+		side_ttl_zip_d: "💾 프로젝트를 빌드하고 완성된 대화 ZIP 아카이브 다운로드",
+		side_btn_sim_q: "퀘스트 체인",
+		side_ttl_sim_q: "📜 퀘스트 체인 무결성 검사 실행",
+		side_btn_new_q: "새 퀘스트 추가",
+		side_ttl_new_q: "⚔️ 새로운 추가 퀘스트 블록 빠르게 생성",
+		side_btn_zip_q: "전체 퀘스트 (.zip)",
+		side_ttl_zip_q: "💾 프로젝트를 빌드하고 완성된 퀘스트 ZIP 아카이브 다운로드",
+		side_btn_sim_s: "스크립트 테스트",
+		side_ttl_sim_s: "💻 ECMAScript 코드 구문 테스트 실행",
+		btn_mon_clear: "지우기",
+		btn_q_submit_next: "완료 및 다음으로 ➔",
+		lbl_q_next_id: "다음 ID: {id}",
+		btn_mon_done: "완료",
+		win_sim_d_title: "📺 대화 시뮬레이터",
+		btn_sim_d_all: "📜 전체 대화",
+		lbl_sim_d_replies: "[플레이어 응답 선택지]",
+		btn_sim_q_game: "💬 게임 화면",
+		btn_sim_q_close: "✕ 닫기",
+		val_err_no_field: "치명적 오류: 페이지에서 스크립트 텍스트 필드를 찾을 수 없습니다! 요소 ID를 확인하세요.",
+		val_warn_empty: "경고: 코드 편집기 영역이 비어 있습니다. 검증하기 전에 스크립트를 작성하거나 생성하세요!",
+		val_status_scan: "분석",
+		val_status_scan_txt: "토큰 구조 및 코드 무결성 스캔 중...",
+		val_brace_report: "전체 중괄호 수: 여는 괄호 { – {open}개, 닫는 괄호 } – {close}개.",
+		val_warn_balance: "토큰 괄호 균형이 맞지 않습니다!",
+		val_err_braces: "❌ 코드 불안정: 닫는 중괄호 \"}\"가 {type} 상태입니다! 마인크래프트 서버가 충돌할 수 있습니다.",
+		val_word_missing: "부족한",
+		val_word_extra: "초과된",
+		val_stats_lbl: "통계",
+		val_success_end: "✅ 구조 유효함: 구문 오류, 불필요한 토큰 또는 누락된 괄호가 발견되지 않았습니다! CustomNPCs에 바로 적용할 수 있습니다.",
+		val_err_found: "구문 오류 발견:",
+		val_advice_lbl: "조언: 컴파일러가 가리키는 줄을 확인하세요. 세미콜론(;), 따옴표 또는 괄호가 누락되었을 가능성이 높습니다.",
+		btn_sim_q_all: "📜 전체 퀘스트",
+		btn_sim_q_log: "📋 기술 로그",
+		err_sys_title: "오류 시스템",
+		lbl_sim_q_next: "이동 ID:",
+		msg_d_cmd_exec: "콘솔 명령어 실행:",
+		msg_d_cmd_none: "명령어 없음"
+	}
 };
 
 // ==========================================================================
@@ -7157,7 +7616,7 @@ function showSimulatorDialog(dialogId) {
             // [Тип 2] — Каноничный Командный блок в CustomNPCs (Выполнение команды)
             btn.innerHTML = `<span>💻 ${opt.title}</span> <span style="color: #ffaa00; font-size: 11px; font-weight: bold;">[COMMAND]</span>`;
             btn.onclick = function() {
-                alert(`[${getSimDText('win_sim_d_title', 'Симулятор')}]: Выполняется консольная команда: "${opt.command || 'нет команды'}"`);
+                alert(`[${getSimDText('win_sim_d_title', 'Симулятор').replace('📺 ', '')}]: ${getSimDText('msg_d_cmd_exec', 'Выполняется консольная команда:')} "${opt.command || getSimDText('msg_d_cmd_none', 'нет команды')}"`);
                 closeDialogSimulator();
             };
         }
@@ -8535,8 +8994,47 @@ const questGenresData = {
                 "怪物被斩杀了！它的头颅将成为我们荣誉大厅里绝佳的战利品。拿上属于你的金币和经验奖励 — 你在战斗中证明了你那令人难以置信的强大实力。"
             ]
         }
+    },
+    // 🇰🇷 КОРЕЙСКАЯ ЛОКАЛИЗАЦИЯ БАЗЫ КВЕСТОВ
+    ko: {
+        horror: {
+            titles: ["감압판의 저주", "폐광에서 들려오는 목소리", "어둠 속의 미행", "Lycanites Mobs의 공포"],
+            completers: ["미치광이 광신도", "광부의 유령", "수상한 행인", "그리고리 신부"],
+            texts: [
+                "자네도 그 소리를 들었나? 버려진 폐광 깊은 곳에서 발톱이 긁히는 소리가 들려온다네... 횃불은 저절로 꺼지고 어둠 속에서 누군가의 눈빛이 번뜩이지. 아래로 내려가 괴물들의 둥지를 파괴하지 않으면 동이 트기 전에 마을 주민 모두 목숨을 잃을 걸세.",
+                "전설에 따르면 이 진홍빛 감압판을 밟는 자는 고대의 악을 소환하게 된다고 하네. 아무래도 어떤 유튜버가 영상 촬영을 위해 이미 밟아버린 모양이야... 이제 마을 전체가 저주에 걸렸네. 어둠이 세상을 삼키기 전에 제단을 파괴할 방법을 찾아주게."
+            ],
+            completeTexts: [
+                "해냈군... 괴물들이 물러갔고 내 머릿속을 괴롭히던 속삭임도 드디어 멈췄네. 여기 보상이네, 여행자여. 이 고대 유물을 챙겨서 놈들이 다시 돌아오기 전에 어서 떠나게.",
+                "저주가 풀렸어! 하늘이 다시 맑아지고 마을에 울리던 경고 사이렌도 멈췄네. 정말 고맙네, 자네가 우리를 피할 수 없는 파멸에서 구해줬어!"
+            ]
+        },
+        tech: {
+            titles: ["시스템 오류", "물류 대란", "에너지 붕괴", "병참장교의 주문"],
+            completers: ["엔지니어 알렉스", "Techguns 병참장교", "ME 네트워크 관리자", "수석 정비공"],
+            texts: [
+                "경고! Logistics Pipes(물류 파이프)가 폭주하여 고전압 전류를 액체 저장 탱크로 직접 퍼 올리기 시작했습니다! 합선이 발생해 공장 전체가 정전되었고 ME 시스템마저 잠겼습니다. 네트워크를 복구하려면 새 컨트롤러와 전선이 시급히 필요합니다.",
+                "괴물들이 방어선을 돌파해 야영지의 주 발전기를 파손했습니다! Techguns 병참장교가 중화기 탄약과 복합 장갑을 즉시 보급할 것을 요청하고 있습니다. 성벽이 공격에 무너져 내리고 있으니 망설일 시간이 없습니다. 공장을 지키는 걸 도와주세요!"
+            ],
+            completeTexts: [
+                "훌륭한 솜씨입니다! 파이프 압력이 안정되었고 ME 네트워크가 다시 온라인 상태로 복구되어 모든 기계가 가동되었습니다. 기지를 구해준 대가로 순수 다이아몬드 몫을 드리겠습니다.",
+                "보급품이 제때 도착했습니다! 방어 포탑에 다시 전력이 공급되어 이번 돌연변이 웨이브를 막아낼 수 있었습니다. 병참장교가 감사의 표시로 이 장비 세트를 전해 달라고 했습니다!"
+            ]
+        },
+        rpg: {
+            titles: ["전초기지 강습", "돌연변이 사냥", "쇼군의 명령", "용병의 복수"],
+            completers: ["경비대장", "다케다 노부나오", "부상당한 사냥꾼", "마을 원로"],
+            texts: [
+                "언덕의 산적들이 겁을 상실했습니다. 우리의 감시 전초기지를 점령하고 모든 교역로를 차단해 버렸습니다! 도시는 기아 직전이고 경비대도 막대한 피해를 입고 있습니다. 돌격대를 이끌고 바리케이드를 돌파해 용병 두목을 처단해 주십시오!",
+                "근처 숲에 거대한 돌연변이가 나타났습니다. 상단 전체를 파괴하고 일반 화살은 통하지도 않습니다. 사냥꾼들이 놈의 소굴을 찾아냈지만 혼자 들어가는 건 자살 행위입니다. 놈이 우리 성벽까지 닥치기 전에 추적해서 처치할 수 있도록 도와주십시오."
+            ],
+            completeTexts: [
+                "전초기지가 해방되었습니다! 적은 패배하여 공포에 질려 도망쳤고, 교역 상단도 다시 안전하게 도로를 오갈 수 있게 되었습니다. 왕국의 영웅 칭호를 받을 자격이 충분합니다. 보상을 받으십시오!",
+                "괴물을 쓰러뜨렸군요! 놈의 머리는 우리 명예의 전당을 빛낼 훌륭한 전리품이 될 것입니다. 약속한 황금과 경험치를 받으십시오. 전투에서 압도적인 힘을 증명해 보였습니다."
+            ]
+        }
     }
-}; // <-- ВОТ ТЕПЕРЬ МЫ ОКОНЧАТЕЛЬНО ЗАКРЫЛИ ВСЮ ПЕРЕМЕННУЮ ТОЧКОЙ С ЗАПЯТОЙ!
+};
 
 // ==========================================================================
 // ОТДЕЛЬНАЯ МЕЖДУНАРОДНАЯ БАЗА ДАННЫХ ДЛЯ БЫСТРЫХ ШАБЛОНОВ v2.5
@@ -8641,6 +9139,31 @@ const quickTemplatesData = {
             opts: ["展示商品（打开功能）", "你这里有什么稀有道具吗？", "我晚点再来（离开）"],
             opts_e: ["打开道具出售窗口", "你这里有什么稀有的奇珍异宝吗？", "我不需要任何东西"]
         }
+    },
+	    ko: {
+        confirmMain: "정말 진행하시겠습니까? 현재 작성된 응답 분기의 텍스트와 설정이 자동으로 덮어씌워집니다!",
+        confirmExtra: "이 대화의 응답 분기 텍스트를 준비된 템플릿으로 덮어씌우시겠습니까?",
+        guard: {
+            title_m: "Guard_Greeting", title_e: "Guard_Chain_Part",
+            text_m: "멈춰라, 여행자여! 용건을 밝히거나 무기를 칼집에 넣어라. 도시에 야간 통행금지령이 내려져 경비대가 네 일거수일투족을 감시하고 있다.",
+            text_e: "빨리 움직여라, 여행자여! 경비대는 우물쭈물하는 걸 좋아하지 않는다. 명령에 따르든가, 아니면 무력을 행사하겠다.",
+            opts: ["그냥 둘러보는 중이오 (떠나기)", "선술집은 어디에 있소?", "[경비병 매수] 자, 이걸 받으시오 (금화 50닢)"],
+            opts_e: ["명령에 따르겠소 (떠나기)", "당신들의 대장은 누구요?", "후회하게 될 거요! (공격하기)"]
+        },
+        villager: {
+            title_m: "Villager_Talk", title_e: "Villager_Chain_Part",
+            text_m: "반갑습니다, {player}! 우리 고장에는 무슨 일로 오셨나요? 오늘은 날씨가 참 화창하네요. 언덕의 산적들만 다시 습격하지 않는다면 올해는 풍년이 들 텐데...",
+            text_e: "마을 촌장님 말씀으로는 우리 공동체의 운명이 풍전등화라고 합니다... 강인한 전사처럼 보이시는데, 저희 집을 지키는 걸 도와주시겠습니까?",
+            opts: ["만나서 반갑소, 좋은 하루 보내시오! (떠나기)", "이 지역에 대해 알려 주시오", "무슨 도움이 필요하시오?"],
+            opts_e: ["기꺼이 도와드리겠소", "그럴 시간이 없소", "보수는 얼마나 주시겠소?"]
+        },
+        trader: {
+            title_m: "Merchant_Shop", title_e: "Merchant_Chain_Part",
+            text_m: "아, 내 상점에 신선한 동전이 굴러들어왔군! 사양 말고 들어오게. 왕국 전역에서 모은 최고급 물건들이 있다네. 뭘 좀 살 텐가, 아니면 그냥 구경만 할 텐가?",
+            text_e: "그나저나 남는 잡동사니나 던전 전리품이 쌓여 있다면 좋은 가격에 기꺼이 매입해 주겠네. 거래할 텐가?",
+            opts: ["상품 보기 (역할 열기)", "희귀한 아이템도 있소?", "나중에 다시 들르겠소 (떠나기)"],
+            opts_e: ["아이템 판매 창 열기", "어떤 특별한 상품이 있소?", "필요한 건 없소"]
+        }
     }
 };
 
@@ -8667,6 +9190,11 @@ const subQuestsData = {
         { title: "收集样本", text: "在废弃矿井中收集 5 个单位的放射性矿石。" },
         { title: "清理周边", text: "消灭突破至实验室底层区域的变异体怪物。" },
         { title: "神秘包裹", text: "在旧高塔附近找到那个被遗弃的邮箱。" }
+    ],
+	    ko: [
+        { title: "샘플 수집", text: "버려진 폐광에서 방사능 광석 5개를 수집하세요." },
+        { title: "외곽 소탕", text: "연구소 하층부로 침입한 돌연변이들을 처치하세요." },
+        { title: "비밀 소포", text: "오래된 탑 근처에 방치된 우편함을 찾으세요." }
     ]
 };
 
